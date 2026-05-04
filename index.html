@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Valiente.integral</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f7f3;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #3a5a40;
+    }
+    .producto {
+      background: white;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      background: #588157;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>🌿 Valiente.integral</h1>
+<p style="text-align:center;">Pedidos de panificados saludables</p>
+
+<div class="producto">
+  <h3>Pan lactal integral</h3>
+  <input type="number" id="pan" placeholder="Cantidad">
+</div>
+
+<div class="producto">
+  <h3>Pepas integrales</h3>
+  <input type="number" id="pepas" placeholder="Cantidad">
+</div>
+
+<br>
+
+<button onclick="enviarPedido()">Hacer pedido por WhatsApp</button>
+
+<script>
+function enviarPedido() {
+  let pan = document.getElementById("pan").value;
+  let pepas = document.getElementById("pepas").value;
+
+  let mensaje = "Hola! Quiero hacer un pedido:%0A";
+
+  if(pan > 0){
+    mensaje += "- Pan lactal integral: " + pan + "%0A";
+  }
+if(pan > 0){
+    mensaje += "- Prepizza Integral: " + prepizza + "%0A";
+  }
+  if(pepas > 0){
+    mensaje += "- Pepas integrales: " + pepas + "%0A";
+  }
+
+  let telefono = "3425982659"; // 
+
+  let url = "https://wa.me/" + telefono + "?text=" + mensaje;
+
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
